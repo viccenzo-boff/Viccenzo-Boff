@@ -9,7 +9,7 @@
 > Mudar um artigo desta constituição é uma decisão consciente do dono do
 > projeto — e a mudança entra no histórico de `specs/README.md`.
 
-**Versão:** 1.0.0 · **Ratificada em:** 2026-09-02 (migração para Spec Kit)
+**Versão:** 1.1.0 · **Ratificada em:** 2026-09-02 (migração para Spec Kit) · **Alterada em:** 2026-12-29 (cargo alvo, entrega 002)
 
 ---
 
@@ -20,7 +20,7 @@ visitas profissional. É a vitrine de uma candidatura, não um blog nem um produ
 com usuários.
 
 * **Público-alvo:** recrutadores e lideranças técnicas avaliando o candidato para
-  o cargo alvo de **Analista de Tecnologia da Informação**.
+  o cargo alvo de **Analista de Automação de Processos e Desenvolvedor Full Stack**.
 * **Leitura em minutos, não em cliques.** Página única, navegação ancorada, busca
   global. Nada exige cadastro, login ou interação para ser lido.
 * **O PDF é cidadão de primeira classe.** Todo conteúdo da tela existe também no

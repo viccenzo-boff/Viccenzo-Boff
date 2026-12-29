@@ -17,6 +17,7 @@
 | # | Entrega | Status | Tarefas | Spec | Plano |
 | --- | --- | --- | --- | --- | --- |
 | 001 | Sistema de Empréstimo de Equipamentos no portfólio | ✅ Concluída (2026-09-02) | [14/14](001-sistema-emprestimo-equipamentos/tasks.md) | [spec](001-sistema-emprestimo-equipamentos/spec.md) | [plano](001-sistema-emprestimo-equipamentos/plan.md) |
+| 002 | Experiência no Grupo Bugio e projetos de automação | ✅ Concluída (2026-12-29) | [9/9](002-experiencia-grupo-bugio/tasks.md) | [spec](002-experiencia-grupo-bugio/spec.md) | [plano](002-experiencia-grupo-bugio/plan.md) |
 
 **Legenda:** ✅ concluída · 🚧 em andamento · 📋 especificada, não iniciada · ⏸️ pausada
 
@@ -31,6 +32,9 @@ uma delas for especificada, sai daqui e vira `specs/NNN-slug/`.
 
 ### Decisões que dependem do usuário
 
+* **Trocar a estimativa de horas por medição.** As ≈ 50 h por mês saem de
+  premissas (`002-experiencia-grupo-bugio/spec.md` §3.1). Com a contagem real de
+  chamados, cadastros e planos, atualizar `cv.ts` e `cv_base.md`.
 * **Versionar ou ignorar `skill-observations/`.** O log de observações de skill
   ficou no working tree, sem decisão. É artefato meta (não é do currículo).
   Recomendação: `.gitignore`, ou mover para fora do repositório.
@@ -45,6 +49,10 @@ uma delas for especificada, sai daqui e vira `specs/NNN-slug/`.
 
 ### Dívida técnica descoberta
 
+* **Lighthouse de acessibilidade em 96, e não 100.** Os números decorativos das
+  monitorias (`.monitoria-number`, `aria-hidden`) têm contraste de 1,83:1 no
+  tema claro e 2,17:1 no escuro. O site publicado já tinha a mesma falha.
+  Descoberto na entrega 002, fora do escopo dela.
 * **Erro de tipos em `src/lib/scroll-to-section.test.ts:27`.** `npx tsc --noEmit`
   acusa `TS2322` na tipagem do `Mock` do Vitest atribuído a `scrollIntoView`.
   Não quebra nada: `pnpm build` e `pnpm test:unit` passam (o `next build` não
