@@ -20,7 +20,7 @@ function parseMetricValue(value: string): ParsedMetricValue | null {
   return { prefix, target: Number.parseInt(digits, 10), suffix };
 }
 
-// Stagger do reveal dos 3 cards (classes de globals.css); o reveal fica no
+// Stagger do reveal da 1ª fileira (classes de globals.css; a 2ª revela junto); o reveal fica no
 // wrapper — nunca no grid (âncora da linha) nem no Card (dono do hover-lift).
 const REVEAL_STAGGER = ["", "section-reveal-2", "section-reveal-3"] as const;
 

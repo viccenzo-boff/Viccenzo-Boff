@@ -21,7 +21,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   "Linguagens e Frameworks": Code2,
   "Bancos de Dados": Database,
   "Infra, Deploy e Ferramentas": Server,
-  "Integrações com IA": Bot,
+  "Automação e IA": Bot,
 };
 
 const FALLBACK_CATEGORY_ICON: LucideIcon = Cpu;
@@ -29,7 +29,7 @@ const FALLBACK_CATEGORY_ICON: LucideIcon = Cpu;
 // Stagger do pop-in dos badges de Tecnologias (primitiva .section-reveal + variante
 // .tech-badge-reveal em globals.css). Fica em cada Badge — deep na árvore, nunca no
 // h2 nem no irmão direto dele (âncoras da geometria da linha, §5.5). A maior
-// categoria tem 7 itens → o 7º cai no base (revela junto com o 1º).
+// categoria tem 9 itens → do 7º em diante caem no base (revelam com o 1º).
 const TECH_BADGE_STAGGER = [
   "",
   "section-reveal-2",
@@ -40,7 +40,7 @@ const TECH_BADGE_STAGGER = [
 ] as const;
 
 // Stagger do reveal dos badges de Competências e Metodologias (primitiva
-// .section-reveal). A maior categoria tem 5 itens.
+// .section-reveal). A maior categoria tem 6 itens → o 6º cai no base.
 const SKILL_BADGE_STAGGER = [
   "",
   "section-reveal-2",

@@ -80,17 +80,21 @@ export function Projects() {
                   </ul>
                 </CardContent>
                 <CardFooter className="flex-wrap gap-3">
-                  <Button asChild variant="outline" className="project-cta signature-hover">
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Ver no GitHub — ${project.name}`}
-                    >
-                      <GithubIcon />
-                      Ver no GitHub
-                    </a>
-                  </Button>
+                  {project.repoUrl ? (
+                    <Button asChild variant="outline" className="project-cta signature-hover">
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Ver no GitHub — ${project.name}`}
+                      >
+                        <GithubIcon />
+                        Ver no GitHub
+                      </a>
+                    </Button>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">Código privado da empresa</p>
+                  )}
                   {/* 2º CTA só quando o projeto publica documentação (PRD §6):
                       hoje o Birthday.ai não tem `docsUrl` e segue com um botão só. */}
                   {project.docsUrl ? (

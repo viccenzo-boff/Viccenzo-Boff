@@ -129,9 +129,13 @@ export function CVPrintDocument() {
                   <li key={highlight}>{highlight}</li>
                 ))}
               </ul>
-              <p className="meta">
-                Repositório: <a href={project.repoUrl}>{project.repoUrl}</a>
-              </p>
+              {project.repoUrl ? (
+                <p className="meta">
+                  Repositório: <a href={project.repoUrl}>{project.repoUrl}</a>
+                </p>
+              ) : (
+                <p className="meta">Código privado da empresa</p>
+              )}
               {project.docsUrl ? (
                 <p className="meta">
                   Documentação: <a href={project.docsUrl}>{project.docsUrl}</a>

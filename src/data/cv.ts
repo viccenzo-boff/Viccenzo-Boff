@@ -3,7 +3,7 @@ import { CVData } from "@/types/cv.types";
 export const cvData: CVData = {
   contact: {
     name: "Viccenzo Gottardo Boff",
-    targetRole: "Analista de Tecnologia da Informação",
+    targetRole: "Analista de Automação de Processos e Desenvolvedor Full Stack",
     phone: "49 99142-9722",
     whatsappMessage: "Olá Viccenzo! Vi seu currículo online e gostaria de conversar.",
     email: "viccenzoboff@gmail.com",
@@ -11,8 +11,23 @@ export const cvData: CVData = {
     location: "Chapecó - SC",
     github: "https://github.com/viccenzo-boff",
   },
-  summary: "Acadêmico de Sistemas de Informação na Unoesc com sólida experiência em Suporte Técnico avançado, Garantia de Qualidade (QA) e análise de regras de negócio em ERPs. Proficiente na administração de ambientes híbridos (Windows/Ubuntu) e na aplicação de frameworks de governança e gestão de serviços de TI. Destaca-se pela comunicação assertiva, liderança em treinamentos e foco na experiência do usuário.",
+  summary: "Analista de Automação e acadêmico de Sistemas de Informação na Unoesc, com experiência em desenvolvimento full-stack, RPA e integração com ERP. Em três meses no Grupo Bugio, entregou sete sistemas em uso por áreas como PCP, faturamento, RH e TI. Traz base sólida em Suporte Técnico avançado, Garantia de Qualidade (QA) e análise de regras de negócio em ERPs, que aplica do levantamento com o usuário à operação em ambientes Windows e Ubuntu. Destaca-se pela comunicação assertiva, liderança em treinamentos e foco na experiência do usuário.",
   impactMetrics: [
+    {
+      value: "≈ 50 h",
+      label: "Horas Poupadas por Mês (estimativa)",
+      description: "Soma conservadora de sete sistemas em uso no Grupo Bugio: volume mensal × minutos poupados. Estimativa, ainda não medida.",
+    },
+    {
+      value: "7",
+      label: "Sistemas em Uso em 3 Meses",
+      description: "Portais e robôs entregues no Grupo Bugio para áreas como PCP, faturamento, RH e TI.",
+    },
+    {
+      value: "+1000",
+      label: "Testes Automatizados",
+      description: "Casos de teste do portal de PCP, o sistema mais crítico da entrega.",
+    },
     {
       value: "+600",
       label: "Atendimentos de Alta Complexidade",
@@ -31,10 +46,25 @@ export const cvData: CVData = {
   ],
   experiences: [
     {
+      id: "grupo-bugio",
+      role: "Analista de Automação Júnior",
+      company: "Grupo Bugio (Ecofrigo)",
+      period: "10/2026 - Atuante",
+      location: "Chapecó, SC",
+      highlights: [
+        "Portais e Automações em Uso: Desenvolvimento, em três meses, de sete sistemas utilizados por áreas como PCP, faturamento, RH e TI, do levantamento com o usuário ao deploy em servidor próprio, com ganho estimado em cerca de 50 horas por mês (estimativa conservadora: volume mensal × minutos poupados).",
+        "Integração com ERP: Leitura e gravação no SQL Server do ERP Cigam, com escrita restrita às tabelas autorizadas e separação, por código e por teste, entre os ambientes de homologação e produção.",
+        "Digitalização de Solicitações: Portal de cadastro de empresas que preenche o formulário a partir do CNPJ, com segunda fonte de consulta em caso de falha, e portal de manutenção do valor de frete por quilo das 27 UFs com histórico de cada alteração, antes feita à mão no banco de dados.",
+        "RPA e Visão Computacional: Robô semanal que baixa e prepara as atualizações do sistema de RH (cerca de 5 GB por versão) e robô que, de hora em hora, identifica cadastros faciais recusados por duplicidade, compara as fotos e avisa o RH.",
+        "Governança de Código: Criação da organização da empresa no GitHub e centralização de sistemas dispersos em pastas de máquinas virtuais; refatoração de um RPA herdado, com configuração fora do código, tratamento de janelas inesperadas e deploy reversível.",
+        "Desenvolvimento Assistido por IA: Uso do Claude Code com especificação, testes automatizados e registro das decisões de arquitetura; em fase de análise ou testes, um servidor MCP que lê e-mails e grava rascunhos para revisão humana, a conferência semanal de títulos a receber e a conferência de documentos de carga.",
+      ],
+    },
+    {
       id: "dotse",
       role: "Analista de Suporte Técnico / QA",
       company: "Dotse",
-      period: "10/2025 - Atuante",
+      period: "10/2025 - 09/2026",
       location: "Chapecó, SC",
       highlights: [
         "Atendimento Técnico e Experiência do Usuário: Condução de mais de 600 atendimentos de suporte de alta complexidade em um período de 8 meses, mantendo uma consistência rigorosa de qualidade com média de satisfação de 4,95/5,0.",
@@ -71,6 +101,59 @@ export const cvData: CVData = {
     },
   ],
   projects: [
+    {
+      id: "portal-pcp",
+      name: "Portal de Planejamento e Controle de Produção (PCP)",
+      description: "Sistema web do frigorífico Ecofrigo (Grupo Bugio) que reúne o plano diário de produção de duas unidades, antes controlado em planilhas isoladas, e acompanha o produzido de cada item a partir do ERP.",
+      stack: ["Next.js 16", "React 19", "TypeScript", "Prisma 7", "PostgreSQL", "SQL Server"],
+      highlights: [
+        "Sincronização periódica com o ERP, que compara o produzido com a meta de cada item e atualiza as telas em tempo real, com modo TV para o chão de fábrica e cards para celular.",
+        "Envio do plano ao ERP para que ele bloqueie a produção do item ao atingir a meta, com a escrita restrita às tabelas autorizadas por uma guarda no código.",
+        "Importação da planilha oficial com validação linha a linha, saldo levado de um turno para o outro, auditoria das alterações e relatório de planejado × produzido.",
+        "Mais de mil casos de teste automatizados e publicação por botão, com volta automática à versão anterior em caso de falha.",
+        "Ganho estimado em cerca de 22 horas por mês (estimativa conservadora: planos por mês × minutos poupados por plano).",
+      ],
+      searchKeywords: ["PCP", "ERP", "Cigam", "produção", "frigorífico", "chão de fábrica", "Ecofrigo", "Grupo Bugio"],
+    },
+    {
+      id: "portal-autoatendimento-ti",
+      name: "Portal de Autoatendimento de TI",
+      description: "Portal web em que o operador do chão de fábrica da Ecofrigo (Grupo Bugio) abre um chamado no GLPI em três toques, sem login, e uma segunda versão em que o técnico registra os pedidos recebidos por rádio, e-mail, WhatsApp ou pessoalmente.",
+      stack: ["React 19", "TypeScript", "Nginx", "n8n", "GLPI", "whisper.cpp"],
+      highlights: [
+        "Formulário reduzido ao essencial: a matrícula é conferida no cadastro do RH e o sistema preenche requerente, localização e origem do chamado.",
+        "Relato por áudio ou foto, com transcrição automática em português por um modelo de fala executado em servidor próprio, sem envio do áudio para a internet.",
+        "Credenciais da API mantidas só no servidor, que repassa ao GLPI apenas as operações usadas pelo portal.",
+        "Ganho estimado em cerca de 7 horas por mês (estimativa conservadora: chamados por mês × minutos poupados por chamado).",
+      ],
+      searchKeywords: ["autoatendimento", "chamado", "service desk", "help desk", "transcrição", "Ecofrigo", "Grupo Bugio"],
+    },
+    {
+      id: "portal-conciliacao-cambial",
+      name: "Portal de Conciliação Cambial",
+      description: "Portal do faturamento da Ecofrigo (Grupo Bugio) que concilia as ordens de pagamento recebidas do exterior com as notas fiscais de exportação e gera a planilha de conversão cambial, antes montada à mão.",
+      stack: ["React 19", "TypeScript", "Express 5", "PostgreSQL", "SQL Server", "Docker"],
+      highlights: [
+        "Leitura automática do extrato em PDF do banco, com conferência da soma das ordens contra o saldo informado no documento.",
+        "Sugestão das notas que fecham cada ordem por busca exata de combinações de até oito notas (meet-in-the-middle), com consulta somente leitura ao ERP das duas unidades.",
+        "Cotação oficial (PTAX) obtida da API do Banco Central e cálculo validado por um teste que reproduz ao centavo uma planilha feita à mão.",
+        "Ganho estimado em cerca de 10 horas por mês (estimativa conservadora: extratos por mês × minutos poupados por extrato).",
+      ],
+      searchKeywords: ["conciliação", "câmbio", "exportação", "PTAX", "financeiro", "Ecofrigo", "Grupo Bugio"],
+    },
+    {
+      id: "plataforma-ci-cd",
+      name: "Plataforma de CI/CD e Template de Automações",
+      description: "Base comum das automações do Grupo Bugio: workflows reutilizáveis do GitHub Actions e um template de aplicação com design system, padrões de integração e modelos de documentação.",
+      stack: ["GitHub Actions", "Docker", "Bash", "PowerShell", "React 19", "Tailwind CSS 4"],
+      highlights: [
+        "Workflows centrais de testes, busca de segredos e auditoria de dependências para projetos Node e Python, adotados por nove repositórios.",
+        "Publicação e reversão por botão em servidores Linux e Windows da rede interna, no lugar da cópia manual de arquivos para as máquinas virtuais.",
+        "Template com componentes de interface, regras de acessibilidade e registros de decisão de arquitetura (ADRs), do qual partem os portais novos.",
+        "Sincronização dos commits com os projetos do GLPI por um hook do Git, sem digitação manual do andamento.",
+      ],
+      searchKeywords: ["CI/CD", "DevOps", "deploy", "rollback", "template", "design system", "Grupo Bugio"],
+    },
     {
       id: "sistema-emprestimo-equipamentos",
       name: "Sistema de Empréstimo de Equipamentos",
@@ -156,19 +239,19 @@ export const cvData: CVData = {
   technologies: [
     {
       category: "Linguagens e Frameworks",
-      skills: ["TypeScript", "Java", "HTML", "CSS", "Node.js", "React", "Next.js"],
+      skills: ["TypeScript", "Python", "Java", "HTML", "CSS", "Node.js", "React", "Next.js", "Express"],
     },
     {
       category: "Bancos de Dados",
-      skills: ["SQL Avançado (gatilhos e procedures)", "PostgreSQL", "MariaDB", "Modelagem relacional", "Controle de concorrência"],
+      skills: ["SQL Avançado (gatilhos e procedures)", "PostgreSQL", "SQL Server", "MariaDB", "Modelagem relacional", "Controle de concorrência"],
     },
     {
       category: "Infra, Deploy e Ferramentas",
-      skills: ["Docker", "Vercel", "Supabase", "pgAdmin", "DBeaver", "Git"],
+      skills: ["Docker", "GitHub Actions", "Nginx", "Linux (Ubuntu Server)", "Vercel", "Supabase", "pgAdmin", "DBeaver", "Git"],
     },
     {
-      category: "Integrações com IA",
-      skills: ["Orquestração de LLM (Gemini 2.5 Flash)"],
+      category: "Automação e IA",
+      skills: ["RPA com Playwright e PyAutoGUI", "n8n", "Integração com ERP (Cigam)", "OpenCV", "whisper.cpp", "Servidor MCP", "Orquestração de LLM (Gemini 2.5 Flash)", "Claude Code"],
     },
   ],
   technicalSkills: [
@@ -186,7 +269,7 @@ export const cvData: CVData = {
     },
     {
       category: "Desenvolvimento de Software e DevOps",
-      skills: ["Desenvolvimento web/mobile em multicamadas (MVC)", "Consumo de APIs RESTful estruturadas", "Práticas de escrita de código limpo (Clean Code)"],
+      skills: ["Desenvolvimento web/mobile em multicamadas (MVC)", "Consumo de APIs RESTful estruturadas", "Práticas de escrita de código limpo (Clean Code)", "CI/CD com publicação reversível", "Spec-Driven Development", "Registro de decisões de arquitetura (ADR)"],
     },
     {
       category: "Conhecimentos Fiscais e de Negócio",

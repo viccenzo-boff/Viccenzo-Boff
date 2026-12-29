@@ -53,7 +53,8 @@ export interface Project {
   description: string;
   stack: string[];
   highlights: string[];
-  repoUrl: string;
+  /** Ausente quando o código é privado (projeto de empresa): o card e o PDF dizem isso no lugar do link. */
+  repoUrl?: string;
   liveUrl?: string;
   /** Wiki/documentação pública do projeto. Renderiza o 2º CTA do card só quando presente. */
   docsUrl?: string;

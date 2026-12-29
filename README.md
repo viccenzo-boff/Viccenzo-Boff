@@ -8,7 +8,7 @@ Portfólio/currículo digital de página única, projetado para recrutadores té
 
 ## Destaques
 
-* **Painel de Impacto** — métricas de resultado (+600 atendimentos de alta complexidade, +150 melhorias e falhas reportadas, <5% de retrabalho em QA) em vez de listas genéricas de habilidades.
+* **Painel de Impacto** — métricas de resultado (sete sistemas em uso em 3 meses, +1000 testes automatizados, +600 atendimentos de alta complexidade, <5% de retrabalho em QA; o que é estimativa vem marcado como estimativa) em vez de listas genéricas de habilidades.
 * **Busca global (`Ctrl+K`)** — índice derivado automaticamente da fonte de dados única; qualquer competência, empresa ou projeto leva à seção correspondente com navegação ancorada suave.
 * **Contato multicanal** — menu de e-mail com 4 ações (Gmail, Outlook Web, app padrão, copiar) e assunto preenchido automaticamente; WhatsApp *click to chat*; GitHub; download do CV sempre visível no header sticky.
 * **PDF do currículo ATS-friendly** — gerado a partir dos mesmos dados do site, com guarda de hash no build que **impede o deploy se site e PDF divergirem**.
